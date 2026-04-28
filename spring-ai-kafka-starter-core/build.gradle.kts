@@ -6,6 +6,7 @@ dependencies {
     api("org.springframework.boot:spring-boot-autoconfigure")
     api("org.springframework.kafka:spring-kafka")
     api("org.springframework.ai:spring-ai-model")
+    api("org.springframework.ai:spring-ai-client-chat")
     api("com.fasterxml.jackson.core:jackson-databind")
 
     compileOnly("org.springframework.boot:spring-boot-starter-data-redis")
