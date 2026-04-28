@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: spring-ai-kafka-demo
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.example.aikafka.demo.model"
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:sk-placeholder}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+
+  ai-kafka:
+    consumer:
+      concurrency: 3
+      max-poll-records: 3
+    processing:
+      max-concurrent-ai-calls: 5
+    demo:
+      generate-tickets: false
+
+  ai-kafka.observability:
+    enabled: true
+    cost:
+      enabled: true
+      prices:
+        gpt-4o:
+          input: 0.0025
+          output: 0.01
+        gpt-4o-mini:
+          input: 0.00015
+          output: 0.0006
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://localhost:4317
+
+server:
+  port: 8081
