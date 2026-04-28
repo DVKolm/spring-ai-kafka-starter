@@ -118,14 +118,20 @@ docker compose -f docker/docker-compose.yml up -d
 
 Services started:
 - Kafka (KRaft mode) — `localhost:9092`
+- Ollama (local LLM) — `localhost:11434`
 - Kafka UI — `http://localhost:8080`
 - Grafana + OTEL collector — `http://localhost:3000`
 
-**2. Set your OpenAI key and run the demo**
+**2. Pull a local model and run the demo**
 ```bash
-export OPENAI_API_KEY=sk-...
+# Pull a model into Ollama (runs locally, no API key needed)
+docker exec -it docker-ollama-1 ollama pull llama3.2
+
+# Run the demo app
 ./gradlew :spring-ai-kafka-demo:bootRun
 ```
+
+> **Using OpenAI instead?** Swap `spring-ai-starter-model-ollama` for `spring-ai-starter-model-openai` in `spring-ai-kafka-demo/build.gradle.kts` and set `OPENAI_API_KEY`.
 
 **3. Submit a ticket**
 ```bash
