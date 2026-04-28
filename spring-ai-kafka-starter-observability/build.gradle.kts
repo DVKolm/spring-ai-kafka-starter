@@ -15,4 +15,5 @@ dependencies {
     implementation("org.apache.kafka:kafka-clients")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.wiremock:wiremock-standalone:${property("wiremockVersion")}")
 }
