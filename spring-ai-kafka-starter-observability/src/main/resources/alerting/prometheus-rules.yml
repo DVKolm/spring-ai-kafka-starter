@@ -1,0 +1,40 @@
+groups:
+  - name: ai-kafka-alerts
+    rules:
+      - alert: DLQDepthHigh
+        expr: increase(ai_kafka_dlq_published_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DLQ receiving messages at high rate"
+          description: "Pipeline {{ $labels.pipeline }} published {{ $value }} messages to DLQ in 5 minutes"
+
+      - alert: AIProviderErrorRate
+        expr: >
+          rate(gen_ai_client_operation_seconds_count{error!=""}[5m])
+          / rate(gen_ai_client_operation_seconds_count[5m]) > 0.1
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "AI provider error rate above 10%"
+          description: "Model {{ $labels.gen_ai_request_model }} has {{ $value | humanizePercentage }} error rate"
+
+      - alert: PipelineLatencyHigh
+        expr: histogram_quantile(0.95, rate(ai_kafka_pipeline_duration_seconds_bucket[5m])) > 30
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pipeline p95 latency above 30 seconds"
+          description: "Pipeline {{ $labels.pipeline }} p95 latency is {{ $value }}s"
+
+      - alert: ConsumerLagHigh
+        expr: spring_kafka_consumer_fetch_manager_records_lag_max > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kafka consumer lag above 1000"
+          description: "Consumer group {{ $labels.group }} lag is {{ $value }}"
