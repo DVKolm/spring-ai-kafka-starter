@@ -170,7 +170,7 @@ spring:
       dlq-suffix: ".dlq"      # appended to input topic name when no DLQ topic is set
 ```
 
-Full property reference: [docs/configuration.md](docs/configuration.md) *(coming soon)*
+Full property reference: [docs/configuration.md](docs/configuration.md)
 
 ---
 
